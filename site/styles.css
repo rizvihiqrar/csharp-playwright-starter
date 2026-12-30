@@ -1,0 +1,8 @@
+body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a;background:#fff}
+header,main,footer{max-width:46rem;margin:0 auto;padding:1rem}
+nav a{margin-right:1rem;color:#0b4f9c}
+label{display:block;margin-top:1rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.4rem;width:100%;box-sizing:border-box}
+button{margin-top:1rem;padding:.5rem 1rem;font:inherit;background:#0b4f9c;color:#fff;border:0}
+.error{color:#a40000}.ok{color:#0b5c2e}
+li[hidden]{display:none}

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build --configuration Release
+      - name: Install browsers
+        run: pwsh tests/Starter.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps ${{ matrix.browser }}
+      - name: Run tests (retries off)
+        run: >
+          dotnet test --configuration Release --no-build --settings .runsettings
+          --logger "trx;LogFileName=results-${{ matrix.browser }}.trx"
+          -- Playwright.BrowserName=${{ matrix.browser }}
+      - name: Upload traces and screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traces-${{ matrix.browser }}
+          path: tests/Starter.Tests/test-results/
+          if-no-files-found: ignore
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.browser }}
+          path: "**/TestResults/*.trx"

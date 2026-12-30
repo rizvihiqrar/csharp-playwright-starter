@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="csharp-playwright-starter: a small C# Playwright starter">
+<rect width="1200" height="240" fill="#0b4f9c"/>
+<text x="60" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="56" font-weight="700" fill="#ffffff">csharp-playwright-starter</text>
+<text x="60" y="165" font-family="Segoe UI,Arial,sans-serif" font-size="26" fill="#e6f0ff">Page objects, categories, traces on failure, parallel runs, one CI file.</text>
+</svg>

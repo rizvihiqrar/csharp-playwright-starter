@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <!-- NUnit runs test classes in parallel; NumberOfTestWorkers caps how many at once. -->
+  <NUnit>
+    <NumberOfTestWorkers>4</NumberOfTestWorkers>
+    <DefaultTimeout>60000</DefaultTimeout>
+  </NUnit>
+  <!-- No browser is named here, so the default is Chromium and the BROWSER variable or the command line can change it. -->
+  <Playwright>
+    <LaunchOptions>
+      <Headless>true</Headless>
+    </LaunchOptions>
+  </Playwright>
+  <!-- Retries are off on purpose: no [Retry] attributes anywhere. A test that needs a second try is a flaky test. -->
+</RunSettings>

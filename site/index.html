@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help Centre (mock)</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><h1>Help Centre (mock)</h1>
+<nav aria-label="Main"><a href="index.html">Articles</a><a href="contact.html">Contact support</a></nav></header>
+<main>
+<p>A built-in mock site for the starter tests. Nothing here is a real product.</p>
+<label for="search">Search articles</label>
+<input id="search" type="search" autocomplete="off">
+<p id="count" aria-live="polite">3 articles</p>
+<ul id="articles">
+<li data-topic="account"><a href="#reset">Reset your password</a></li>
+<li data-topic="billing"><a href="#invoice">Download an invoice</a></li>
+<li data-topic="account"><a href="#profile">Update your profile</a></li>
+</ul>
+</main>
+<footer><small>Mock content, illustrative only.</small></footer>
+<script>
+const s=document.getElementById('search'),c=document.getElementById('count');
+s.addEventListener('input',()=>{let n=0;
+document.querySelectorAll('#articles li').forEach(li=>{const m=li.textContent.toLowerCase().includes(s.value.toLowerCase());li.hidden=!m;if(m)n++});
+c.textContent=n+(n===1?' article':' articles');});
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact support (mock)</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><h1>Contact support (mock)</h1>
+<nav aria-label="Main"><a href="index.html">Articles</a><a href="contact.html">Contact support</a></nav></header>
+<main>
+<form id="form" novalidate>
+<label for="email">Email</label><input id="email" name="email" type="email">
+<label for="topic">Topic</label>
+<select id="topic" name="topic"><option value="">Choose one</option><option>Account</option><option>Billing</option></select>
+<label for="message">Message</label><textarea id="message" name="message" rows="4"></textarea>
+<button type="submit">Send request</button>
+</form>
+<p id="status" role="status"></p>
+</main>
+<footer><small>Mock content, illustrative only.</small></footer>
+<script>
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+const st=document.getElementById('status');
+const email=document.getElementById('email').value,topic=document.getElementById('topic').value,msg=document.getElementById('message').value.trim();
+if(!/^\S+@\S+\.\S+$/.test(email)){st.className='error';st.textContent='Enter a valid email address.';return}
+if(!topic){st.className='error';st.textContent='Choose a topic.';return}
+if(!msg){st.className='error';st.textContent='Write a message.';return}
+st.className='ok';st.textContent='Request sent. Reference MOCK-1001.';});
+</script></body></html>
